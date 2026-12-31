@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://zghlstscuapbltwhuoej.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" />
+<meta name="referrer" content="no-referrer" />
+<title>CSC Magnet Administration / Eng. Mohamed Yasser</title>
+<style>
+:root {
+  --bg: #0f1520;
+  --bg-soft: #151d2b;
+  --card: #1a2333;
+  --line: #263148;
+  --text: #e8edf7;
+  --muted: #94a3b8;
+  --primary: #2f7dff;
+  --primary-dark: #1f63d6;
+  --danger: #e5484d;
+  --warn: #f5a524;
+  --ok: #2fb344;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2 { margin: 0; font-weight: 650; letter-spacing: -0.01em; }
+h1 { font-size: 1.05rem; }
+h2 { font-size: 1.1rem; margin-bottom: 6px; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.small { font-size: 0.82rem; }
+.error { color: #ffb4b6; background: rgba(229, 72, 77, 0.12); border: 1px solid rgba(229, 72, 77, 0.35); padding: 8px 10px; border-radius: 8px; font-size: 0.85rem; }
+
+.app-shell { min-height: 100vh; }
+
+/* ---------------------------------------------------------------- login */
+.login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.login-card { width: 100%; max-width: 400px; display: grid; gap: 14px; }
+.brand { display: flex; gap: 12px; align-items: center; }
+.brand-mark {
+  width: 44px; height: 44px; border-radius: 11px; display: grid; place-items: center;
+  background: linear-gradient(140deg, var(--primary), #7c4dff); font-weight: 700; font-size: 0.85rem;
+}
+.brand.compact .brand-mark { width: 36px; height: 36px; font-size: 0.75rem; }
+
+.field { display: grid; gap: 6px; }
+.field > span { font-size: 0.85rem; color: var(--muted); }
+input[type="text"], input[type="email"], input[type="password"], input[type="search"], select, textarea {
+  width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--line);
+  background: var(--bg-soft); color: var(--text); font: inherit; outline: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(47, 125, 255, 0.18); }
+textarea { resize: vertical; }
+
+.btn {
+  border: 1px solid var(--line); background: var(--bg-soft); color: var(--text);
+  padding: 9px 14px; border-radius: 9px; font: inherit; font-weight: 550; cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+}
+.btn:hover { border-color: #3a4a67; }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+.btn-ghost { background: transparent; }
+.btn-danger { background: transparent; border-color: rgba(229, 72, 77, 0.5); color: #ff9b9d; }
+.btn-block { width: 100%; }
+.btn-sm { padding: 5px 9px; font-size: 0.8rem; border-radius: 7px; }
+
+/* --------------------------------------------------------------- topbar */
+.topbar {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 14px 20px; border-bottom: 1px solid var(--line); background: var(--bg-soft);
+  flex-wrap: wrap;
+}
+.topbar-right { display: flex; align-items: center; gap: 12px; }
+.who { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.banner {
+  margin: 14px 20px 0; padding: 10px 14px; border-radius: 10px; font-size: 0.88rem;
+  border: 1px solid rgba(245, 165, 36, 0.4); background: rgba(245, 165, 36, 0.12); color: #ffd79a;
+}
+.banner.info { border-color: rgba(47, 125, 255, 0.4); background: rgba(47, 125, 255, 0.12); color: #bcd4ff; }
+
+.tabs { display: flex; gap: 4px; padding: 14px 20px 0; overflow-x: auto; }
+.tab {
+  border: 1px solid transparent; background: transparent; color: var(--muted);
+  padding: 8px 14px; border-radius: 9px 9px 0 0; font: inherit; cursor: pointer; white-space: nowrap;
+}
+.tab.active { color: var(--text); background: var(--card); border-color: var(--line); border-bottom-color: var(--card); }
+
+.panel { padding: 18px 20px 40px; }
+.panel-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.filters input, .filters select { min-width: 160px; width: auto; }
+
+/* --------------------------------------------------------------- tables */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.data-table th, .data-table td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.data-table thead th { background: rgba(255,255,255,0.02); color: var(--muted); font-weight: 550; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.data-table tbody tr:last-child td { border-bottom: none; }
+.data-table tbody tr:hover { background: rgba(255,255,255,0.02); }
+.actions-col { width: 1%; white-space: nowrap; }
+.row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; border: 1px solid transparent; }
+.pill.ok { color: #8ce99a; background: rgba(47, 179, 68, 0.14); border-color: rgba(47, 179, 68, 0.35); }
+.pill.off { color: #c9d1e0; background: rgba(148, 163, 184, 0.14); border-color: rgba(148, 163, 184, 0.3); }
+.pill.bad { color: #ffb4b6; background: rgba(229, 72, 77, 0.14); border-color: rgba(229, 72, 77, 0.35); }
+.pill.admin { color: #bcd4ff; background: rgba(47, 125, 255, 0.14); border-color: rgba(47, 125, 255, 0.35); }
+.pill.warn { color: #ffd79a; background: rgba(245, 165, 36, 0.14); border-color: rgba(245, 165, 36, 0.35); }
+
+.empty { padding: 18px; text-align: center; }
+
+/* ------------------------------------------------------------- settings */
+.settings-card { max-width: 640px; display: grid; gap: 18px; }
+.switch-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-soft); }
+.switch-row span { display: grid; gap: 2px; }
+.switch { appearance: none; width: 46px; height: 26px; border-radius: 999px; background: #33415c; position: relative; cursor: pointer; transition: background 0.15s ease; flex: 0 0 auto; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform 0.15s ease; }
+.switch:checked { background: var(--ok); }
+.switch:checked::after { transform: translateX(20px); }
+.form-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.inline { display: flex; gap: 8px; }
+.inline input { flex: 1; }
+
+/* --------------------------------------------------------------- dialog */
+.dialog { border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 14px; padding: 22px; width: min(460px, 92vw); }
+.dialog::backdrop { background: rgba(6, 10, 18, 0.72); }
+.dialog form { display: grid; gap: 14px; }
+
+/* ---------------------------------------------------------------- toast */
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+  background: #22304a; border: 1px solid var(--line); color: var(--text);
+  padding: 11px 16px; border-radius: 10px; font-size: 0.88rem; z-index: 50;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35); max-width: 90vw;
+}
+.toast.ok { border-color: rgba(47, 179, 68, 0.5); }
+.toast.bad { border-color: rgba(229, 72, 77, 0.5); }
+
+/* --------------------------------------------------------------- mobile */
+@media (max-width: 780px) {
+  .panel { padding: 14px 12px 40px; }
+  .topbar { padding: 12px; }
+  .tabs { padding: 10px 12px 0; }
+  .banner { margin: 10px 12px 0; }
+  .filters { width: 100%; }
+  .filters input, .filters select { flex: 1 1 140px; min-width: 0; }
+  .data-table thead { display: none; }
+  .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: 100%; }
+  .data-table tr { border-bottom: 1px solid var(--line); padding: 8px 0; }
+  .data-table td { border: none; padding: 5px 12px; display: flex; justify-content: space-between; gap: 12px; }
+  .data-table td::before { content: attr(data-label); color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; }
+  .data-table td.actions-col { justify-content: flex-start; padding-top: 10px; }
+  .data-table td.actions-col::before { content: ""; }
+  .table-wrap { border: none; background: transparent; }
+  .row-actions { flex-wrap: wrap; }
+  .form-actions { flex-direction: column-reverse; align-items: stretch; }
+}
+
+</style>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- ------------------------------------------------------------- login -->
+  <section id="login-view" class="login-wrap">
+    <form id="login-form" class="card login-card" autocomplete="on">
+      <div class="brand">
+        <div class="brand-mark">CSC</div>
+        <div>
+          <h1>CSC Magnet Administration</h1>
+          <p class="muted">Eng. Mohamed Yasser &middot; CSC Office</p>
+        </div>
+      </div>
+      <label class="field">
+        <span>Administrator email</span>
+        <input id="login-email" type="email" name="email" autocomplete="username" required />
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input id="login-password" type="password" name="password" autocomplete="current-password" required />
+      </label>
+      <button id="login-submit" class="btn btn-primary btn-block" type="submit">Sign in</button>
+      <p id="login-error" class="error" role="alert" hidden></p>
+      <p class="muted small">Authorised administrators only. Every action is logged.</p>
+    </form>
+  </section>
+
+  <!-- ---------------------------------------------------------------- app -->
+  <section id="app-view" hidden>
+    <header class="topbar">
+      <div class="brand compact">
+        <div class="brand-mark">CSC</div>
+        <div>
+          <h1>CSC Magnet Administration</h1>
+          <p class="muted small">Eng. Mohamed Yasser</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span id="who" class="who muted small"></span>
+        <button id="signout" class="btn btn-ghost" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <div id="status-banner" class="banner" hidden></div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="users" role="tab" type="button">Users</button>
+      <button class="tab" data-tab="settings" role="tab" type="button">Activation settings</button>
+      <button class="tab" data-tab="history" role="tab" type="button">Activation history</button>
+    </nav>
+
+    <!-- users -->
+    <section id="tab-users" class="panel">
+      <div class="panel-head">
+        <div class="filters">
+          <input id="user-search" type="search" placeholder="Search username, name or email" />
+          <select id="user-role-filter">
+            <option value="">All roles</option>
+            <option value="admin">Administrators</option>
+            <option value="user">Users</option>
+          </select>
+          <select id="user-status-filter">
+            <option value="">All statuses</option>
+            <option value="active">Active</option>
+            <option value="disabled">Disabled</option>
+            <option value="blocked">Blocked</option>
+          </select>
+        </div>
+        <button id="new-user" class="btn btn-primary" type="button">New user</button>
+      </div>
+      <p id="users-count" class="muted small"></p>
+      <div class="table-wrap">
+        <table class="data-table" id="users-table">
+          <thead>
+            <tr>
+              <th>Username</th><th>Full name</th><th>Email</th><th>Role</th>
+              <th>Status</th><th>Last successful login</th><th class="actions-col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="users-body"></tbody>
+        </table>
+        <p id="users-empty" class="muted empty" hidden>No users match this filter.</p>
+      </div>
+    </section>
+
+    <!-- settings -->
+    <section id="tab-settings" class="panel" hidden>
+      <form id="settings-form" class="card settings-card">
+        <h2>Global activation</h2>
+        <p class="muted small">
+          Applies to CSC Magnet custom tools only. This dashboard stays available
+          while activation is off. Changes reach desktop clients on their next launch.
+        </p>
+
+        <label class="switch-row">
+          <span>
+            <strong>Desktop activation</strong>
+            <small class="muted">When off, every launch is refused with GLOBAL_DISABLED.</small>
+          </span>
+          <input id="set-activation" type="checkbox" class="switch" />
+        </label>
+
+        <label class="switch-row">
+          <span>
+            <strong>Maintenance mode</strong>
+            <small class="muted">Refuses new launches and shows the maintenance message.</small>
+          </span>
+          <input id="set-maintenance" type="checkbox" class="switch" />
+        </label>
+
+        <label class="field">
+          <span>Required application version</span>
+          <input id="set-version" type="text" inputmode="numeric" placeholder="1.0.0" maxlength="32" />
+          <small class="muted">Exact match. A client sending any other version gets UPDATE_REQUIRED.</small>
+        </label>
+
+        <label class="field">
+          <span>Maintenance message</span>
+          <textarea id="set-message" rows="3" maxlength="500"></textarea>
+        </label>
+
+        <div class="form-actions">
+          <span id="settings-updated" class="muted small"></span>
+          <button class="btn btn-primary" type="submit">Save settings</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- history -->
+    <section id="tab-history" class="panel" hidden>
+      <div class="panel-head">
+        <div class="filters">
+          <input id="log-search" type="search" placeholder="Search username" />
+          <select id="log-result-filter">
+            <option value="">All results</option>
+            <option value="ACTIVATED">Activated</option>
+            <option value="INVALID_CREDENTIALS">Invalid credentials</option>
+            <option value="USER_BLOCKED">User blocked</option>
+            <option value="ACCOUNT_DISABLED">Account disabled</option>
+            <option value="GLOBAL_DISABLED">Global disabled</option>
+            <option value="UPDATE_REQUIRED">Update required</option>
+            <option value="MAINTENANCE">Maintenance</option>
+            <option value="SERVER_ERROR">Server error</option>
+          </select>
+        </div>
+        <button id="log-refresh" class="btn btn-ghost" type="button">Refresh</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="logs-table">
+          <thead>
+            <tr><th>Time</th><th>Username</th><th>Version</th><th>Result</th><th>Detail</th></tr>
+          </thead>
+          <tbody id="logs-body"></tbody>
+        </table>
+        <p id="logs-empty" class="muted empty" hidden>No activation records yet.</p>
+      </div>
+      <button id="log-more" class="btn btn-ghost btn-block" type="button" hidden>Load more</button>
+    </section>
+  </section>
+</div>
+
+<!-- --------------------------------------------------------------- dialogs -->
+<dialog id="user-dialog" class="dialog">
+  <form id="user-form" method="dialog">
+    <h2 id="user-dialog-title">New user</h2>
+    <input id="user-id" type="hidden" />
+    <label class="field">
+      <span>Username</span>
+      <input id="uf-username" type="text" required minlength="3" maxlength="32" pattern="[a-z0-9][a-z0-9._\-]{2,31}" />
+      <small class="muted">Lowercase letters, digits, dot, underscore or hyphen. Used to sign in to the desktop app.</small>
+    </label>
+    <label class="field">
+      <span>Full name</span>
+      <input id="uf-fullname" type="text" maxlength="120" />
+    </label>
+    <label class="field">
+      <span>Email (required for administrators)</span>
+      <input id="uf-email" type="email" maxlength="254" />
+      <small class="muted">Administrators sign in to this dashboard with their email.</small>
+    </label>
+    <label class="field">
+      <span>Role</span>
+      <select id="uf-role">
+        <option value="user">User</option>
+        <option value="admin">Administrator</option>
+      </select>
+    </label>
+    <div id="uf-password-row" class="field">
+      <span>Initial password</span>
+      <div class="inline">
+        <input id="uf-password" type="text" autocomplete="new-password" minlength="12" maxlength="200" />
+        <button id="uf-generate" class="btn btn-ghost" type="button">Generate</button>
+      </div>
+      <small class="muted">At least 12 characters with letters and digits. Hand it to the user securely; it is not stored anywhere readable.</small>
+    </div>
+    <p id="user-form-error" class="error" role="alert" hidden></p>
+    <div class="form-actions">
+      <button class="btn btn-ghost" type="button" data-close>Cancel</button>
+      <button id="user-save" class="btn btn-primary" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="password-dialog" class="dialog">
+  <form id="password-form" method="dialog">
+    <h2>Reset password</h2>
+    <p class="muted small" id="password-target"></p>
+    <label class="field">
+      <span>New password</span>
+      <div class="inline">
+        <input id="pf-password" type="text" autocomplete="new-password" minlength="12" maxlength="200" required />
+        <button id="pf-generate" class="btn btn-ghost" type="button">Generate</button>
+      </div>
+    </label>
+    <p id="password-form-error" class="error" role="alert" hidden></p>
+    <div class="form-actions">
+      <button class="btn btn-ghost" type="button" data-close>Cancel</button>
+      <button class="btn btn-primary" type="submit">Reset password</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" hidden></div>
+
+<script>window.CSC_CONFIG = {"supabaseUrl":"https://zghlstscuapbltwhuoej.supabase.co","supabaseAnonKey":"sb_publishable_F9P6Pa5klyOl0qmz00DARg_iAp95H7h"};</script>
+<script>
+/*
+ * CSC Magnet Administration - dashboard client.
+ * No third-party scripts: every call goes straight to the project's REST/Auth
+ * endpoints with the publishable (anon) key plus the administrator's own JWT.
+ * The privileged server key never exists in this file or in the browser.
+ */
+(function () {
+  'use strict';
+
+  var CFG = window.CSC_CONFIG || {};
+  var SUPABASE_URL = String(CFG.supabaseUrl || '').replace(/\/+$/, '');
+  var ANON_KEY = CFG.supabaseAnonKey || '';
+  var SESSION_KEY = 'csc_magnet_admin_session';
+  var LOGS_PAGE = 50;
+
+  var session = readSession();
+  var me = null;
+  var users = [];
+  var settings = null;
+  var logsOffset = 0;
+  var logsFilters = { result: '', q: '' };
+
+  function el(id) { return document.getElementById(id); }
+  function qs(sel, root) { return (root || document).querySelector(sel); }
+  function qsa(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  function readSession() {
+    try {
+      var raw = sessionStorage.getItem(SESSION_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+  function writeSession(next) {
+    session = next;
+    try {
+      if (next) sessionStorage.setItem(SESSION_KEY, JSON.stringify(next));
+      else sessionStorage.removeItem(SESSION_KEY);
+    } catch (e) { /* private mode: keep in memory only */ }
+  }
+
+  function esc(value) {
+    return String(value === null || value === undefined ? '' : value).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmtDate(iso) {
+    if (!iso) return '—';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '—';
+    return d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+  }
+
+  var toastTimer = null;
+  function toast(message, kind) {
+    var node = el('toast');
+    node.textContent = message;
+    node.className = 'toast ' + (kind || '');
+    node.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { node.hidden = true; }, 4200);
+  }
+
+  /* ------------------------------------------------------------------ auth */
+
+  function authFetch(path, body) {
+    return fetch(SUPABASE_URL + path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: ANON_KEY },
+      body: JSON.stringify(body)
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        return { ok: res.ok, status: res.status, data: data };
+      });
+    });
+  }
+
+  function signIn(email, password) {
+    return authFetch('/auth/v1/token?grant_type=password', { email: email, password: password })
+      .then(function (out) {
+        if (!out.ok || !out.data.access_token) {
+          var msg = out.data.error_description || out.data.msg || out.data.error || 'Sign-in failed.';
+          throw new Error(msg);
+        }
+        writeSession({
+          access_token: out.data.access_token,
+          refresh_token: out.data.refresh_token,
+          expires_at: Date.now() + (out.data.expires_in || 3600) * 1000,
+          email: email
+        });
+      });
+  }
+
+  function refreshSession() {
+    if (!session || !session.refresh_token) return Promise.reject(new Error('no_session'));
+    return authFetch('/auth/v1/token?grant_type=refresh_token', { refresh_token: session.refresh_token })
+      .then(function (out) {
+        if (!out.ok || !out.data.access_token) throw new Error('refresh_failed');
+        writeSession({
+          access_token: out.data.access_token,
+          refresh_token: out.data.refresh_token || session.refresh_token,
+          expires_at: Date.now() + (out.data.expires_in || 3600) * 1000,
+          email: session.email
+        });
+      });
+  }
+
+  function ensureToken() {
+    if (!session || !session.access_token) return Promise.reject(new Error('not_signed_in'));
+    if (session.expires_at - Date.now() > 60000) return Promise.resolve(session.access_token);
+    return refreshSession().then(function () { return session.access_token; });
+  }
+
+  function api(path, options) {
+    options = options || {};
+    return ensureToken().then(function (token) {
+      var headers = { apikey: ANON_KEY, Authorization: 'Bearer ' + token };
+      if (options.body !== undefined) headers['Content-Type'] = 'application/json';
+      if (options.prefer) headers.Prefer = options.prefer;
+      return fetch(SUPABASE_URL + path, {
+        method: options.method || 'GET',
+        headers: headers,
+        body: options.body !== undefined ? JSON.stringify(options.body) : undefined
+      });
+    }).then(function (res) {
+      if (res.status === 401) {
+        return refreshSession().then(function () {
+          return api(path, options);
+        });
+      }
+      return res.text().then(function (text) {
+        var data = null;
+        try { data = text ? JSON.parse(text) : null; } catch (e) { data = text; }
+        if (!res.ok) {
+          var message = (data && (data.message || data.error_description || data.error || data.hint)) || ('Request failed (' + res.status + ')');
+          var err = new Error(message);
+          err.status = res.status;
+          err.data = data;
+          throw err;
+        }
+        return data;
+      });
+    });
+  }
+
+  function callAdmin(action, payload) {
+    return api('/functions/v1/admin-users', { method: 'POST', body: { action: action, payload: payload || {} } });
+  }
+
+  /* --------------------------------------------------------------- screens */
+
+  function showLogin(message) {
+    el('app-view').hidden = true;
+    el('login-view').hidden = false;
+    var err = el('login-error');
+    if (message) { err.textContent = message; err.hidden = false; } else { err.hidden = true; }
+  }
+
+  function showApp() {
+    el('login-view').hidden = true;
+    el('app-view').hidden = false;
+    el('who').textContent = (me && (me.full_name || me.username)) ? (me.full_name || me.username) + ' · ' + (session.email || '') : (session.email || '');
+    loadAll();
+  }
+
+  function loadAll() {
+    return Promise.all([loadUsers(), loadSettings(), loadLogs(true)])
+      .catch(function (err) { toast(err.message, 'bad'); });
+  }
+
+  /* ----------------------------------------------------------------- users */
+
+  function loadUsers() {
+    return api('/rest/v1/user_profiles?select=id,username,email,full_name,role,is_active,is_blocked,created_at,last_login_at&order=created_at.desc&limit=500')
+      .then(function (rows) {
+        users = rows || [];
+        renderUsers();
+      });
+  }
+
+  function statusPill(user) {
+    if (user.is_blocked) return '<span class="pill bad">Blocked</span>';
+    if (!user.is_active) return '<span class="pill off">Disabled</span>';
+    return '<span class="pill ok">Active</span>';
+  }
+
+  function renderUsers() {
+    var search = el('user-search').value.trim().toLowerCase();
+    var role = el('user-role-filter').value;
+    var status = el('user-status-filter').value;
+
+    var rows = users.filter(function (u) {
+      if (role && u.role !== role) return false;
+      if (status === 'active' && (!u.is_active || u.is_blocked)) return false;
+      if (status === 'disabled' && u.is_active) return false;
+      if (status === 'blocked' && !u.is_blocked) return false;
+      if (!search) return true;
+      return [u.username, u.full_name, u.email].some(function (v) {
+        return v && String(v).toLowerCase().indexOf(search) !== -1;
+      });
+    });
+
+    var body = el('users-body');
+    body.innerHTML = rows.map(function (u) {
+      var isSelf = me && u.id === me.id;
+      return '<tr>' +
+        '<td data-label="Username"><strong>' + esc(u.username) + '</strong>' + (isSelf ? ' <span class="pill admin">you</span>' : '') + '</td>' +
+        '<td data-label="Full name">' + esc(u.full_name || '—') + '</td>' +
+        '<td data-label="Email">' + esc(u.email || '—') + '</td>' +
+        '<td data-label="Role">' + (u.role === 'admin' ? '<span class="pill admin">Administrator</span>' : '<span class="pill off">User</span>') + '</td>' +
+        '<td data-label="Status">' + statusPill(u) + '</td>' +
+        '<td data-label="Last login">' + fmtDate(u.last_login_at) + '</td>' +
+        '<td class="actions-col" data-label="">' +
+          '<div class="row-actions">' +
+            '<button class="btn btn-sm" data-act="edit" data-id="' + esc(u.id) + '">Edit</button>' +
+            '<button class="btn btn-sm" data-act="password" data-id="' + esc(u.id) + '">Password</button>' +
+            '<button class="btn btn-sm" data-act="block" data-id="' + esc(u.id) + '">' + (u.is_blocked ? 'Unblock' : 'Block') + '</button>' +
+            '<button class="btn btn-sm" data-act="active" data-id="' + esc(u.id) + '">' + (u.is_active ? 'Disable' : 'Enable') + '</button>' +
+            '<button class="btn btn-sm btn-danger" data-act="delete" data-id="' + esc(u.id) + '">Delete</button>' +
+          '</div>' +
+        '</td>' +
+      '</tr>';
+    }).join('');
+
+    el('users-empty').hidden = rows.length !== 0;
+    el('users-count').textContent = rows.length + ' of ' + users.length + ' account' + (users.length === 1 ? '' : 's');
+  }
+
+  function userById(id) {
+    return users.filter(function (u) { return u.id === id; })[0] || null;
+  }
+
+  function openUserDialog(user) {
+    el('user-dialog-title').textContent = user ? 'Edit user' : 'New user';
+    el('user-id').value = user ? user.id : '';
+    el('uf-username').value = user ? user.username : '';
+    el('uf-fullname').value = user ? (user.full_name || '') : '';
+    el('uf-email').value = user ? (user.email || '') : '';
+    el('uf-role').value = user ? user.role : 'user';
+    el('uf-password').value = '';
+    el('uf-password-row').hidden = !!user;
+    el('user-form-error').hidden = true;
+    el('user-dialog').showModal();
+  }
+
+  function randomPassword() {
+    var alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
+    var bytes = new Uint32Array(20);
+    (window.crypto || window.msCrypto).getRandomValues(bytes);
+    var out = '';
+    for (var i = 0; i < bytes.length; i++) out += alphabet[bytes[i] % alphabet.length];
+    return out.slice(0, 6) + '-' + out.slice(6, 12) + '-' + out.slice(12, 20);
+  }
+
+  function saveUser(event) {
+    event.preventDefault();
+    var id = el('user-id').value;
+    var err = el('user-form-error');
+    err.hidden = true;
+    var payload = {
+      username: el('uf-username').value.trim().toLowerCase(),
+      full_name: el('uf-fullname').value.trim(),
+      email: el('uf-email').value.trim(),
+      role: el('uf-role').value
+    };
+    var promise;
+    if (id) {
+      promise = callAdmin('update_user', {
+        user_id: id,
+        username: payload.username,
+        full_name: payload.full_name,
+        email: payload.email,
+        role: payload.role
+      });
+    } else {
+      payload.password = el('uf-password').value;
+      promise = callAdmin('create_user', payload);
+    }
+    el('user-save').disabled = true;
+    promise.then(function () {
+      el('user-dialog').close();
+      toast(id ? 'User updated.' : 'User created.', 'ok');
+      return loadUsers();
+    }).catch(function (e) {
+      err.textContent = e.message;
+      err.hidden = false;
+    }).then(function () { el('user-save').disabled = false; });
+  }
+
+  function openPasswordDialog(user) {
+    el('password-target').textContent = user.username + (user.email ? ' · ' + user.email : '');
+    el('pf-password').value = randomPassword();
+    el('password-form-error').hidden = true;
+    el('password-dialog').dataset.userId = user.id;
+    el('password-dialog').showModal();
+  }
+
+  function submitPassword(event) {
+    event.preventDefault();
+    var dialog = el('password-dialog');
+    var err = el('password-form-error');
+    err.hidden = true;
+    callAdmin('set_password', { user_id: dialog.dataset.userId, password: el('pf-password').value })
+      .then(function () {
+        dialog.close();
+        toast('Password reset. Hand the new password to the user securely.', 'ok');
+      })
+      .catch(function (e) { err.textContent = e.message; err.hidden = false; });
+  }
+
+  function handleUserAction(event) {
+    var button = event.target.closest('button[data-act]');
+    if (!button) return;
+    var user = userById(button.dataset.id);
+    if (!user) return;
+    var act = button.dataset.act;
+
+    if (act === 'edit') return openUserDialog(user);
+    if (act === 'password') return openPasswordDialog(user);
+
+    if (act === 'block') {
+      var blocking = !user.is_blocked;
+      if (!window.confirm((blocking ? 'Block ' : 'Unblock ') + user.username + '?')) return;
+      return callAdmin('set_blocked', { user_id: user.id, blocked: blocking })
+        .then(function () { toast(blocking ? 'User blocked.' : 'User unblocked.', 'ok'); return loadUsers(); })
+        .catch(function (e) { toast(e.message, 'bad'); });
+    }
+
+    if (act === 'active') {
+      var enabling = !user.is_active;
+      if (!window.confirm((enabling ? 'Enable ' : 'Disable ') + user.username + '?')) return;
+      return callAdmin('set_active', { user_id: user.id, active: enabling })
+        .then(function () { toast(enabling ? 'Account enabled.' : 'Account disabled.', 'ok'); return loadUsers(); })
+        .catch(function (e) { toast(e.message, 'bad'); });
+    }
+
+    if (act === 'delete') {
+      if (!window.confirm('Delete ' + user.username + ' permanently? This cannot be undone.')) return;
+      return callAdmin('delete_user', { user_id: user.id })
+        .then(function () { toast('User deleted.', 'ok'); return loadUsers(); })
+        .catch(function (e) { toast(e.message, 'bad'); });
+    }
+  }
+
+  /* -------------------------------------------------------------- settings */
+
+  function loadSettings() {
+    return api('/rest/v1/app_settings?select=*&id=eq.1').then(function (rows) {
+      settings = (rows && rows[0]) || null;
+      if (!settings) { toast('Settings row is missing. Apply the migrations.', 'bad'); return; }
+      el('set-activation').checked = !!settings.activation_enabled;
+      el('set-maintenance').checked = !!settings.maintenance_mode;
+      el('set-version').value = settings.required_version || '';
+      el('set-message').value = settings.maintenance_message || '';
+      el('settings-updated').textContent = 'Last updated ' + fmtDate(settings.updated_at);
+      renderBanner();
+    });
+  }
+
+  function renderBanner() {
+    var banner = el('status-banner');
+    if (!settings) { banner.hidden = true; return; }
+    if (!settings.activation_enabled) {
+      banner.hidden = false;
+      banner.className = 'banner';
+      banner.textContent = 'Desktop activation is OFF. Every CSC Magnet launch is refused until you switch it back on. This dashboard stays available.';
+      return;
+    }
+    if (settings.maintenance_mode) {
+      banner.hidden = false;
+      banner.className = 'banner';
+      banner.textContent = 'Maintenance mode is ON. New launches are refused and users see your maintenance message.';
+      return;
+    }
+    banner.hidden = false;
+    banner.className = 'banner info';
+    banner.textContent = 'Activation is ON. Required version: ' + (settings.required_version || '—') + '.';
+  }
+
+  function saveSettings(event) {
+    event.preventDefault();
+    var version = el('set-version').value.trim();
+    if (!/^[0-9]+(\.[0-9]+){0,3}(-[0-9A-Za-z.]+)?$/.test(version)) {
+      toast('Required version must look like 1.0.0', 'bad');
+      return;
+    }
+    var patch = {
+      activation_enabled: el('set-activation').checked,
+      maintenance_mode: el('set-maintenance').checked,
+      required_version: version,
+      maintenance_message: el('set-message').value.trim() || 'CSC Magnet is under maintenance. Please try again later.'
+    };
+    api('/rest/v1/app_settings?id=eq.1', { method: 'PATCH', body: patch, prefer: 'return=representation' })
+      .then(function (rows) {
+        settings = (rows && rows[0]) || settings;
+        el('settings-updated').textContent = 'Last updated ' + fmtDate(settings.updated_at);
+        renderBanner();
+        toast('Settings saved. Desktop clients pick this up on their next launch.', 'ok');
+      })
+      .catch(function (e) { toast(e.message, 'bad'); });
+  }
+
+  /* --------------------------------------------------------------- history */
+
+  function logQuery(offset) {
+    var query = '/rest/v1/activation_logs?select=id,username_attempted,application_version,result,failure_reason,login_timestamp,client_ip' +
+      '&order=login_timestamp.desc&limit=' + LOGS_PAGE + '&offset=' + offset;
+    if (logsFilters.result) query += '&result=eq.' + encodeURIComponent(logsFilters.result);
+    if (logsFilters.q) query += '&username_attempted=ilike.*' + encodeURIComponent(logsFilters.q) + '*';
+    return query;
+  }
+
+  function renderLogs(append) {
+    var body = el('logs-body');
+    var html = logs.map(function (row) {
+      var tone = row.result === 'ACTIVATED' ? 'ok' : (row.result === 'SERVER_ERROR' ? 'bad' : 'warn');
+      return '<tr>' +
+        '<td data-label="Time">' + fmtDate(row.login_timestamp) + '</td>' +
+        '<td data-label="Username">' + esc(row.username_attempted || '—') + '</td>' +
+        '<td data-label="Version">' + esc(row.application_version || '—') + '</td>' +
+        '<td data-label="Result"><span class="pill ' + tone + '">' + esc(row.result) + '</span></td>' +
+        '<td data-label="Detail">' + esc(row.failure_reason || '') + '</td>' +
+      '</tr>';
+    }).join('');
+    body.innerHTML = append ? body.innerHTML + html : html;
+    el('logs-empty').hidden = logs.length !== 0;
+    el('log-more').hidden = !append || logs.length % LOGS_PAGE !== 0 || logs.length === 0;
+  }
+
+  function loadLogs(reset) {
+    var offset = reset ? 0 : logsOffset;
+    return api(logQuery(offset)).then(function (rows) {
+      rows = rows || [];
+      if (reset) { logs = rows; logsOffset = rows.length; } else { logs = logs.concat(rows); logsOffset += rows.length; }
+      renderLogs(!reset);
+      el('log-more').hidden = rows.length < LOGS_PAGE;
+    });
+  }
+
+  /* ------------------------------------------------------------------ boot */
+
+  function bind() {
+    el('login-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      var button = el('login-submit');
+      var err = el('login-error');
+      err.hidden = true;
+      button.disabled = true;
+      button.textContent = 'Signing in…';
+      signIn(el('login-email').value.trim(), el('login-password').value)
+        .then(function () { el('login-password').value = ''; return start(); })
+        .catch(function (e) { err.textContent = e.message; err.hidden = false; })
+        .then(function () { button.disabled = false; button.textContent = 'Sign in'; });
+    });
+
+    el('signout').addEventListener('click', function () {
+      var token = session && session.access_token;
+      writeSession(null);
+      me = null;
+      if (token) {
+        fetch(SUPABASE_URL + '/auth/v1/logout', { method: 'POST', headers: { apikey: ANON_KEY, Authorization: 'Bearer ' + token } }).catch(function () {});
+      }
+      showLogin();
+    });
+
+    qsa('.tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        qsa('.tab').forEach(function (t) { t.classList.remove('active'); });
+        tab.classList.add('active');
+        ['users', 'settings', 'history'].forEach(function (name) {
+          el('tab-' + name).hidden = name !== tab.dataset.tab;
+        });
+        if (tab.dataset.tab === 'history') loadLogs(true).catch(function (e) { toast(e.message, 'bad'); });
+      });
+    });
+
+    el('user-search').addEventListener('input', renderUsers);
+    el('user-role-filter').addEventListener('change', renderUsers);
+    el('user-status-filter').addEventListener('change', renderUsers);
+    el('new-user').addEventListener('click', function () { openUserDialog(null); });
+    el('users-body').addEventListener('click', handleUserAction);
+    el('user-form').addEventListener('submit', saveUser);
+    el('password-form').addEventListener('submit', submitPassword);
+    el('uf-generate').addEventListener('click', function () { el('uf-password').value = randomPassword(); });
+    el('pf-generate').addEventListener('click', function () { el('pf-password').value = randomPassword(); });
+    el('settings-form').addEventListener('submit', saveSettings);
+    el('log-search').addEventListener('input', debounce(function () {
+      logsFilters.q = el('log-search').value.trim();
+      loadLogs(true).catch(function (e) { toast(e.message, 'bad'); });
+    }, 350));
+    el('log-result-filter').addEventListener('change', function () {
+      logsFilters.result = el('log-result-filter').value;
+      loadLogs(true).catch(function (e) { toast(e.message, 'bad'); });
+    });
+    el('log-refresh').addEventListener('click', function () { loadLogs(true).catch(function (e) { toast(e.message, 'bad'); }); });
+    el('log-more').addEventListener('click', function () { loadLogs(false).catch(function (e) { toast(e.message, 'bad'); }); });
+
+    qsa('[data-close]').forEach(function (button) {
+      button.addEventListener('click', function () { button.closest('dialog').close(); });
+    });
+  }
+
+  function debounce(fn, wait) {
+    var timer = null;
+    return function () {
+      var args = arguments;
+      clearTimeout(timer);
+      timer = setTimeout(function () { fn.apply(null, args); }, wait);
+    };
+  }
+
+  function start() {
+    return api('/auth/v1/user').then(function (user) {
+      if (!user || !user.id) throw new Error('Session is not valid.');
+      return api('/rest/v1/user_profiles?select=id,username,email,full_name,role,is_active,is_blocked&id=eq.' + encodeURIComponent(user.id));
+    }).then(function (rows) {
+      var profile = rows && rows[0];
+      if (!profile || profile.role !== 'admin' || !profile.is_active || profile.is_blocked) {
+        writeSession(null);
+        throw new Error('This account is not an active administrator.');
+      }
+      me = profile;
+      showApp();
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    bind();
+    if (!SUPABASE_URL || !ANON_KEY) {
+      showLogin('Dashboard is not configured (missing Supabase URL or publishable key).');
+      return;
+    }
+    if (session) {
+      start().catch(function (e) { showLogin(e.message); });
+    } else {
+      showLogin();
+    }
+  });
+})();
+
+</script>
+</body>
+</html>
