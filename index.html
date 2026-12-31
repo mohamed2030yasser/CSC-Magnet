@@ -25,6 +25,10 @@
 
 * { box-sizing: border-box; }
 
+/* A flex/grid rule would otherwise beat the user-agent [hidden] rule and leave
+   a hidden view on screen (the login card after signing in). */
+[hidden] { display: none !important; }
+
 body {
   margin: 0;
   background: var(--bg);
